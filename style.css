@@ -637,3 +637,17 @@ body {
 .generate-btn.animate-button i {
     animation: rotateIcon 0.5s ease;
 }
+
+
+/* =====================================
+   COPY BUTTON SUCCESS ANIMATION
+===================================== */
+
+.password-actions button.copy-success {
+    color: #22c55e;
+    background: rgba(34, 197, 94, 0.12);
+
+    transform: scale(1.1);
+
+    transition: all 0.3s ease;
+}
