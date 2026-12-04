@@ -1,0 +1,577 @@
+
+/* ================================
+   SECUREPASS - PASSWORD GENERATOR
+================================ */
+
+/* Google Font */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+
+/* ================================
+   ROOT VARIABLES
+================================ */
+
+:root {
+    --primary-color: #ff3b3b;
+    --primary-hover: #e52e2e;
+
+    --background-color: #0b0b0f;
+    --card-color: #15151c;
+    --input-color: #1d1d26;
+
+    --text-color: #ffffff;
+    --text-secondary: #a1a1aa;
+
+    --border-color: #292933;
+
+    --success-color: #22c55e;
+    --warning-color: #f59e0b;
+    --danger-color: #ef4444;
+
+    --transition: 0.3s ease;
+}
+
+
+/* ================================
+   RESET
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background-color);
+    color: var(--text-color);
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+
+/* ================================
+   MAIN CONTAINER
+================================ */
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+    padding: 50px 20px 30px;
+}
+
+
+/* ================================
+   HEADER
+================================ */
+
+.header {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo i {
+    color: var(--primary-color);
+    font-size: 30px;
+}
+
+.highlight {
+    color: var(--primary-color);
+}
+
+.header-subtitle {
+    color: var(--text-secondary);
+    font-size: 14px;
+    margin-top: 8px;
+}
+
+
+/* ================================
+   CARDS
+================================ */
+
+.generator-card,
+.security-card {
+    background: var(--card-color);
+    border: 1px solid var(--border-color);
+
+    border-radius: 18px;
+    padding: 28px;
+
+    margin-bottom: 22px;
+
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+
+    transition: var(--transition);
+}
+
+.generator-card:hover,
+.security-card:hover {
+    border-color: #3a3a46;
+}
+
+
+/* ================================
+   SECTION HEADINGS
+================================ */
+
+.section-heading {
+    margin-bottom: 24px;
+}
+
+.section-heading h1,
+.section-heading h2 {
+    font-size: 21px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.section-heading p {
+    color: var(--text-secondary);
+    font-size: 13px;
+    margin-top: 5px;
+}
+
+
+/* ================================
+   PASSWORD DISPLAY
+================================ */
+
+.password-display {
+    display: flex;
+    align-items: center;
+
+    background: var(--input-color);
+    border: 1px solid var(--border-color);
+
+    border-radius: 10px;
+    padding: 5px 12px;
+
+    min-height: 58px;
+
+    transition: var(--transition);
+}
+
+.password-display:focus-within {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(255, 59, 59, 0.1);
+}
+
+.password-display input {
+    width: 100%;
+    min-width: 0;
+
+    background: transparent;
+    border: none;
+    outline: none;
+
+    color: var(--text-color);
+    font-family: monospace;
+    font-size: 15px;
+
+    letter-spacing: 1px;
+}
+
+.password-display input::placeholder {
+    color: #777782;
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    letter-spacing: 0;
+}
+
+.password-actions {
+    display: flex;
+    gap: 5px;
+}
+
+.password-actions button {
+    width: 38px;
+    height: 38px;
+
+    border: none;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--text-secondary);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.password-actions button:hover {
+    background: #30303b;
+    color: var(--primary-color);
+}
+
+
+/* ================================
+   PASSWORD STRENGTH
+================================ */
+
+.strength-section {
+    margin-top: 22px;
+}
+
+.strength-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 10px;
+
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#strengthText {
+    color: var(--text-secondary);
+}
+
+.strength-bar {
+    width: 100%;
+    height: 7px;
+
+    background: #30303a;
+
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#strengthProgress {
+    width: 0%;
+    height: 100%;
+
+    background: var(--danger-color);
+
+    border-radius: 20px;
+
+    transition: width 0.4s ease, background 0.4s ease;
+}
+
+
+/* ================================
+   PASSWORD OPTIONS
+================================ */
+
+.option-section {
+    margin-top: 26px;
+}
+
+.option-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin-bottom: 14px;
+}
+
+.option-heading label,
+.option-section h3 {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+#lengthValue {
+    background: rgba(255, 59, 59, 0.12);
+    color: var(--primary-color);
+
+    padding: 4px 12px;
+    border-radius: 6px;
+
+    font-size: 13px;
+    font-weight: 700;
+}
+
+
+/* ================================
+   RANGE SLIDER
+================================ */
+
+#passwordLength {
+    width: 100%;
+    height: 6px;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    background: #34343e;
+
+    border-radius: 20px;
+    outline: none;
+
+    cursor: pointer;
+}
+
+#passwordLength::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 17px;
+    height: 17px;
+
+    background: var(--primary-color);
+
+    border-radius: 50%;
+    border: 3px solid white;
+
+    box-shadow: 0 0 10px rgba(255, 59, 59, 0.3);
+}
+
+#passwordLength::-moz-range-thumb {
+    width: 13px;
+    height: 13px;
+
+    background: var(--primary-color);
+
+    border-radius: 50%;
+    border: 3px solid white;
+
+    cursor: pointer;
+}
+
+
+/* ================================
+   CHECKBOX OPTIONS
+================================ */
+
+.checkbox-group {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 15px;
+    margin-top: 16px;
+}
+
+.checkbox-option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.checkbox-option:hover {
+    color: white;
+}
+
+.checkbox-option input {
+    appearance: none;
+    -webkit-appearance: none;
+
+    width: 17px;
+    height: 17px;
+
+    flex-shrink: 0;
+
+    border: 1px solid #555562;
+    border-radius: 5px;
+
+    background: var(--input-color);
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.checkbox-option input:checked {
+    background: var(--primary-color);
+    border-color: var(--primary-color);
+}
+
+.checkbox-option input:checked::after {
+    content: '\2713';
+
+    display: block;
+
+    color: white;
+    font-size: 12px;
+    font-weight: bold;
+
+    text-align: center;
+    line-height: 15px;
+}
+
+.checkbox-option input:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+
+/* ================================
+   GENERATE BUTTON
+================================ */
+
+.generate-btn {
+    width: 100%;
+    min-height: 52px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 30px;
+
+    background: var(--primary-color);
+    color: white;
+
+    border: none;
+    border-radius: 9px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.generate-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(255, 59, 59, 0.2);
+}
+
+.generate-btn:active {
+    transform: translateY(0);
+}
+
+.generate-btn:focus-visible,
+.password-actions button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+
+/* ================================
+   SECURITY CHECKER
+================================ */
+
+.security-card {
+    padding: 25px 28px;
+}
+
+.security-card .section-heading {
+    margin-bottom: 20px;
+}
+
+.security-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.security-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.security-item i {
+    color: var(--success-color);
+    font-size: 14px;
+}
+
+.security-note {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-top: 24px;
+    padding-top: 17px;
+
+    border-top: 1px solid var(--border-color);
+
+    color: var(--text-secondary);
+    font-size: 11px;
+}
+
+.security-note i {
+    color: var(--success-color);
+}
+
+
+/* ================================
+   FOOTER
+================================ */
+
+.footer {
+    text-align: center;
+    padding: 15px 0;
+
+    color: #777782;
+    font-size: 11px;
+}
+
+
+/* ================================
+   RESPONSIVE DESIGN
+================================ */
+
+@media screen and (max-width: 480px) {
+
+    .container {
+        padding: 35px 15px 20px;
+    }
+
+    .logo {
+        font-size: 27px;
+    }
+
+    .logo i {
+        font-size: 26px;
+    }
+
+    .generator-card,
+    .security-card {
+        padding: 21px 18px;
+        border-radius: 14px;
+    }
+
+    .section-heading h1,
+    .section-heading h2 {
+        font-size: 18px;
+    }
+
+    .checkbox-group {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .password-display input {
+        font-size: 12px;
+    }
+
+    .generate-btn {
+        min-height: 48px;
+        font-size: 13px;
+    }
+
+}
