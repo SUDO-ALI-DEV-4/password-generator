@@ -344,81 +344,192 @@ togglePassword.addEventListener("click", function () {
 });
 
 
+
 /* =====================================
-   PASSWORD STRENGTH CHECKER
+   PASSWORD SECURITY CHECKER
 ===================================== */
+
+// Common weak passwords
+const commonPasswords = [
+    "password",
+    "password123",
+    "12345678",
+    "123456789",
+    "qwerty123",
+    "admin123",
+    "welcome123",
+    "iloveyou",
+    "letmein",
+    "abc123"
+];
+
+
+// Update individual security checklist item
+
+function updateSecurityCheck(id, passed) {
+
+    const element = document.getElementById(id);
+
+    if (!element) return;
+
+    const icon = element.querySelector("i");
+
+    element.classList.remove("passed", "failed", "updated");
+
+    // Restart animation
+    void element.offsetWidth;
+
+    element.classList.add("updated");
+
+    if (passed) {
+
+        element.classList.add("passed");
+
+        icon.className = "fa-solid fa-circle-check";
+
+    } else {
+
+        element.classList.add("failed");
+
+        icon.className = "fa-solid fa-circle-xmark";
+
+    }
+
+}
+
+
+// Main strength checker
 
 function checkPasswordStrength(password) {
 
     const strengthText = document.getElementById("strengthText");
+
     const strengthProgress = document.getElementById("strengthProgress");
+
+
+    // Empty password handling
 
     if (!password) {
 
         strengthText.textContent = "Not generated";
+
         strengthProgress.style.width = "0%";
 
+        ["checkLength", "checkLetters", "checkNumbers",
+         "checkSymbols", "checkPatterns"].forEach(id => {
+
+            updateSecurityCheck(id, false);
+
+        });
+
         return;
+
     }
 
-    let score = 0;
 
-    // Character diversity
-    if (password.length >= 8) score++;
-    if (password.length >= 12) score++;
-    if (password.length >= 16) score++;
+    // Security checks
 
-    if (/[A-Z]/.test(password)) score++;
-    if (/[a-z]/.test(password)) score++;
-    if (/[0-9]/.test(password)) score++;
-    if (/[^A-Za-z0-9]/.test(password)) score++;
+    const hasMinimumLength = password.length >= 8;
 
-    // Common password detection
-    const commonPasswords = [
-        "password",
-        "password123",
-        "12345678",
-        "qwerty123",
-        "admin123",
-        "welcome123"
-    ];
+    const hasUppercase = /[A-Z]/.test(password);
+
+    const hasLowercase = /[a-z]/.test(password);
+
+    const hasNumbers = /[0-9]/.test(password);
+
+    const hasSymbols = /[^A-Za-z0-9]/.test(password);
+
+
+    // Detect common passwords
 
     const normalizedPassword = password.toLowerCase();
 
-    const isCommon = commonPasswords.includes(normalizedPassword);
+    const isCommonPassword =
+        commonPasswords.includes(normalizedPassword);
 
-    // Repeated character detection
-    const hasRepeatedCharacters = /(.)\1{3,}/.test(password);
 
-    // Sequential pattern detection
+    // Detect repeated characters
+
+    const hasRepeatedCharacters =
+        /(.)\1{3,}/.test(password);
+
+
+    // Detect common sequences
+
     const hasSequentialPattern =
         /1234|2345|3456|4567|5678|6789|abcd|bcde|cdef|qwerty/i.test(password);
 
-    // Reduce score for weaknesses
-    if (isCommon) score = 0;
-    if (hasRepeatedCharacters) score -= 2;
-    if (hasSequentialPattern) score -= 1;
 
-    score = Math.max(0, Math.min(score, 7));
+    // Check common weaknesses
+
+    const noCommonPatterns =
+        !isCommonPassword &&
+        !hasRepeatedCharacters &&
+        !hasSequentialPattern;
+
+
+    // Update checklist
+
+    updateSecurityCheck("checkLength", hasMinimumLength);
+
+    updateSecurityCheck(
+        "checkLetters",
+        hasUppercase && hasLowercase
+    );
+
+    updateSecurityCheck("checkNumbers", hasNumbers);
+
+    updateSecurityCheck("checkSymbols", hasSymbols);
+
+    updateSecurityCheck("checkPatterns", noCommonPatterns);
+
+
+    // Calculate strength score
+
+    let score = 0;
+
+    if (password.length >= 8) score++;
+
+    if (password.length >= 12) score++;
+
+    if (password.length >= 16) score++;
+
+    if (hasUppercase) score++;
+
+    if (hasLowercase) score++;
+
+    if (hasNumbers) score++;
+
+    if (hasSymbols) score++;
+
+    if (noCommonPatterns) score++;
+
 
     // Determine strength
+
     let strength;
     let percentage;
     let color;
 
-    if (score <= 2) {
+    if (isCommonPassword || hasRepeatedCharacters || hasSequentialPattern) {
 
         strength = "Weak";
         percentage = 25;
         color = "#ef4444";
 
-    } else if (score <= 4) {
+    } else if (score <= 3) {
+
+        strength = "Weak";
+        percentage = 25;
+        color = "#ef4444";
+
+    } else if (score <= 5) {
 
         strength = "Medium";
         percentage = 50;
         color = "#f59e0b";
 
-    } else if (score <= 5) {
+    } else if (score <= 6) {
 
         strength = "Strong";
         percentage = 75;
@@ -432,7 +543,9 @@ function checkPasswordStrength(password) {
 
     }
 
-    // Update UI
+
+    // Update strength UI
+
     strengthText.textContent = strength;
 
     strengthText.style.color = color;
@@ -442,6 +555,7 @@ function checkPasswordStrength(password) {
     strengthProgress.style.backgroundColor = color;
 
 }
+
 
 
 
