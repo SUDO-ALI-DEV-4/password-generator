@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Generate secure passwords and check password strength with our free password generator.">
+
+    <title>SecurePass | Password Generator</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- Main Container -->
+    <main class="container">
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>Secure<span class="highlight">Pass</span></span>
+            </div>
+
+            <p class="header-subtitle">
+                Create strong passwords. Stay protected.
+            </p>
+        </header>
+
+
+        <!-- Password Generator -->
+        <section class="generator-card">
+
+            <div class="section-heading">
+                <h1>Password Generator</h1>
+                <p>Generate a strong and secure password.</p>
+            </div>
+
+
+            <!-- Password Display -->
+            <div class="password-display">
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Your password will appear here"
+                    readonly
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+
+                <div class="password-actions">
+
+                    <button
+                        type="button"
+                        id="togglePassword"
+                        aria-label="Show password"
+                        title="Show password"
+                    >
+                        <i class="fa-solid fa-eye"></i>
+                    </button>
+
+                    <button
+                        type="button"
+                        id="copyPassword"
+                        aria-label="Copy password"
+                        title="Copy password"
+                    >
+                        <i class="fa-regular fa-copy"></i>
+                    </button>
+
+                </div>
+            </div>
+
+
+            <!-- Password Strength -->
+            <div class="strength-section">
+
+                <div class="strength-info">
+                    <span>Password Strength</span>
+                    <span id="strengthText">Not generated</span>
+                </div>
+
+                <div class="strength-bar">
+                    <div id="strengthProgress"></div>
+                </div>
+
+            </div>
+
+
+            <!-- Password Length -->
+            <div class="option-section">
+
+                <div class="option-heading">
+                    <label for="passwordLength">Password Length</label>
+                    <span id="lengthValue">16</span>
+                </div>
+
+                <input
+                    type="range"
+                    id="passwordLength"
+                    min="8"
+                    max="64"
+                    value="16"
+                >
+
+            </div>
+
+
+            <!-- Character Options -->
+            <div class="option-section">
+
+                <h3>Character Settings</h3>
+
+                <div class="checkbox-group">
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="uppercase" checked>
+                        <span>Uppercase Letters (A-Z)</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="lowercase" checked>
+                        <span>Lowercase Letters (a-z)</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="numbers" checked>
+                        <span>Numbers (0-9)</span>
+                    </label>
+
+                    <label class="checkbox-option">
+                        <input type="checkbox" id="symbols" checked>
+                        <span>Symbols (!@#$%)</span>
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- Generate Button -->
+            <button type="button" id="generatePassword" class="generate-btn">
+                <i class="fa-solid fa-rotate"></i>
+                Generate Password
+            </button>
+
+        </section>
+
+
+        <!-- Password Security Checker -->
+        <section class="security-card">
+
+            <div class="section-heading">
+                <h2>Password Security Checker</h2>
+                <p>Check common password security weaknesses.</p>
+            </div>
+
+            <div class="security-list">
+
+                <div class="security-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Minimum 8 characters</span>
+                </div>
+
+                <div class="security-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Uppercase and lowercase letters</span>
+                </div>
+
+                <div class="security-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Numbers included</span>
+                </div>
+
+                <div class="security-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>Special characters included</span>
+                </div>
+
+                <div class="security-item">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <span>No common password patterns</span>
+                </div>
+
+            </div>
+
+            <p class="security-note">
+                <i class="fa-solid fa-lock"></i>
+                Your password is processed locally in your browser.
+            </p>
+
+        </section>
+
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>
+                &copy; 2026 SecurePass. Built with security in mind.
+            </p>
+        </footer>
+
+    </main>
+
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+
+</body>
+</html>
