@@ -1,11 +1,12 @@
-
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Generate secure passwords and check password strength with our free password generator.">
+    <meta name="description"
+        content="Generate secure passwords and check password strength with our free password generator.">
 
     <title>SecurePass | Password Generator</title>
 
@@ -13,8 +14,7 @@
     <link rel="stylesheet" href="style.css">
 
     <!-- Icons -->
-    <link rel="stylesheet"
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
 
 <body>
@@ -47,32 +47,16 @@
             <!-- Password Display -->
             <div class="password-display">
 
-                <input
-                    type="password"
-                    id="password"
-                    placeholder="Your password will appear here"
-                    readonly
-                    autocomplete="off"
-                    spellcheck="false"
-                >
+                <input type="password" id="password" placeholder="Your password will appear here" readonly
+                    autocomplete="off" spellcheck="false" aria-label="Generated password">
 
                 <div class="password-actions">
 
-                    <button
-                        type="button"
-                        id="togglePassword"
-                        aria-label="Show password"
-                        title="Show password"
-                    >
+                    <button type="button" id="togglePassword" aria-label="Show password" title="Show password">
                         <i class="fa-solid fa-eye"></i>
                     </button>
 
-                    <button
-                        type="button"
-                        id="copyPassword"
-                        aria-label="Copy password"
-                        title="Copy password"
-                    >
+                    <button type="button" id="copyPassword" aria-label="Copy password" title="Copy password">
                         <i class="fa-regular fa-copy"></i>
                     </button>
 
@@ -103,13 +87,7 @@
                     <span id="lengthValue">16</span>
                 </div>
 
-                <input
-                    type="range"
-                    id="passwordLength"
-                    min="8"
-                    max="64"
-                    value="16"
-                >
+                <input type="range" id="passwordLength" min="8" max="64" value="16" aria-label="Password length" aria-describedby="lengthValue">
 
             </div>
 
@@ -151,6 +129,8 @@
                 <i class="fa-solid fa-rotate"></i>
                 Generate Password
             </button>
+            <!-- Status Notifications -->
+            <p id="statusMessage" class="status-message" role="status" aria-live="polite" aria-atomic="true"></p>
 
         </section>
 
@@ -163,35 +143,35 @@
                 <p>Check common password security weaknesses.</p>
             </div>
 
-            
-<div class="security-list">
 
-    <div class="security-item" id="checkLength">
-        <i class="fa-solid fa-circle-xmark"></i>
-        <span>Minimum 8 characters</span>
-    </div>
+            <div class="security-list">
 
-    <div class="security-item" id="checkLetters">
-        <i class="fa-solid fa-circle-xmark"></i>
-        <span>Uppercase and lowercase letters</span>
-    </div>
+                <div class="security-item" id="checkLength">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Minimum 8 characters</span>
+                </div>
 
-    <div class="security-item" id="checkNumbers">
-        <i class="fa-solid fa-circle-xmark"></i>
-        <span>Numbers included</span>
-    </div>
+                <div class="security-item" id="checkLetters">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Uppercase and lowercase letters</span>
+                </div>
 
-    <div class="security-item" id="checkSymbols">
-        <i class="fa-solid fa-circle-xmark"></i>
-        <span>Special characters included</span>
-    </div>
+                <div class="security-item" id="checkNumbers">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Numbers included</span>
+                </div>
 
-    <div class="security-item" id="checkPatterns">
-        <i class="fa-solid fa-circle-xmark"></i>
-        <span>No common password patterns</span>
-    </div>
+                <div class="security-item" id="checkSymbols">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>Special characters included</span>
+                </div>
 
-</div>
+                <div class="security-item" id="checkPatterns">
+                    <i class="fa-solid fa-circle-xmark"></i>
+                    <span>No common password patterns</span>
+                </div>
+
+            </div>
 
 
             <p class="security-note">
@@ -216,4 +196,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>

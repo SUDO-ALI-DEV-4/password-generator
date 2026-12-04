@@ -4,6 +4,7 @@
 ===================================== */
 
 
+
 /* =====================================
    1. SELECT HTML ELEMENTS
 ===================================== */
@@ -23,6 +24,34 @@ const numbersCheckbox = document.getElementById("numbers");
 const symbolsCheckbox = document.getElementById("symbols");
 
 const generateButton = document.getElementById("generatePassword");
+
+
+
+/* =====================================
+   NOTIFICATION SYSTEM
+===================================== */
+
+const statusMessage = document.getElementById("statusMessage");
+
+let notificationTimeout;
+
+function showStatus(message, type = "info") {
+
+    if (!statusMessage) return;
+
+    clearTimeout(notificationTimeout);
+
+    statusMessage.textContent = message;
+
+    statusMessage.className = `status-message show ${type}`;
+
+    notificationTimeout = setTimeout(() => {
+
+        statusMessage.classList.remove("show");
+
+    }, 3000);
+
+}
 
 
 /* =====================================
@@ -142,8 +171,9 @@ function secureShuffle(array) {
 }
 
 
+
 /* =====================================
-   6. GENERATE PASSWORD
+   IMPROVED GENERATOR VALIDATION
 ===================================== */
 
 function generatePassword() {
@@ -156,35 +186,39 @@ function generatePassword() {
     } = getSelectedCharacters();
 
 
-    // Check if any character type is selected
-
-    if (selectedSets.length === 0) {
-
-        alert("Please select at least one character type.");
-
-        passwordInput.value = "";
-
-        return;
-
-    }
-
-
-    // Check valid password length
+    // Validate password length
 
     if (!Number.isInteger(length) || length < 8 || length > 64) {
 
-        alert("Password length must be between 8 and 64.");
+        showStatus("Password length must be between 8 and 64.", "error");
 
         return;
 
     }
 
 
-    // Ensure every selected character type is represented
+    // Validate character selection
+
+    if (selectedSets.length === 0) {
+
+        showStatus("Select at least one character type.", "error");
+
+        passwordInput.value = "";
+
+        passwordInput.type = "password";
+
+        checkPasswordStrength("");
+
+        return;
+
+    }
+
+
+    // Validate selected character sets
 
     if (selectedSets.length > length) {
 
-        alert("Password length is too short for selected character types.");
+        showStatus("Password length is too short for selected options.", "error");
 
         return;
 
@@ -196,7 +230,7 @@ function generatePassword() {
         const passwordCharacters = [];
 
 
-        // Add at least one character from every selected set
+        // Add one character from each selected set
 
         selectedSets.forEach(set => {
 
@@ -207,7 +241,7 @@ function generatePassword() {
         });
 
 
-        // Fill remaining password positions
+        // Fill remaining positions
 
         while (passwordCharacters.length < length) {
 
@@ -218,36 +252,51 @@ function generatePassword() {
         }
 
 
-        // Securely shuffle characters
+        // Secure shuffle
 
         secureShuffle(passwordCharacters);
 
 
-        // Convert array into password string
+        // Create password
 
         const password = passwordCharacters.join("");
 
 
-        // Display generated password
+        // Display password
 
         passwordInput.value = password;
 
-        // Check password strength
+        passwordInput.type = "text";
+
+
+        // Update password strength
+
         checkPasswordStrength(password);
 
-        // Password reveal animation
+
+        // Update eye icon
+
+        const toggleIcon = document.querySelector("#togglePassword i");
+
+        if (toggleIcon) {
+
+            toggleIcon.className = "fa-solid fa-eye-slash";
+
+        }
+
+
+        // Password animation
 
         const passwordDisplay = document.querySelector(".password-display");
 
         passwordDisplay.classList.remove("animate-password");
 
-        // Restart animation
         void passwordDisplay.offsetWidth;
 
         passwordDisplay.classList.add("animate-password");
 
 
-        // Generate button animation
+        // Button animation
 
         generateButton.classList.remove("animate-button");
 
@@ -256,38 +305,20 @@ function generatePassword() {
         generateButton.classList.add("animate-button");
 
 
+        // Success notification
 
+        showStatus("Secure password generated successfully!", "success");
 
-        // Show password immediately after generation
-        passwordInput.type = "text";
-
-        // Update eye icon
-        const toggleIcon = document.querySelector("#togglePassword i");
-
-        if (toggleIcon) {
-            toggleIcon.className = "fa-solid fa-eye-slash";
-        }
-
-        // // Reset visibility icon
-
-        // const toggleIcon = document.querySelector("#togglePassword i");
-
-        // if (toggleIcon) {
-
-        //     toggleIcon.className = "fa-solid fa-eye";
-
-        // }
-
-
-        console.log("Secure password generated successfully.");
 
     } catch (error) {
 
         passwordInput.value = "";
 
+        checkPasswordStrength("");
+
         console.error("Password generation failed:", error);
 
-        alert("Unable to generate a secure password. Please try again.");
+        showStatus("Password generation failed. Please try again.", "error");
 
     }
 
@@ -295,15 +326,16 @@ function generatePassword() {
 
 
 /* =====================================
-   7. PASSWORD LENGTH DISPLAY
+   PASSWORD LENGTH DISPLAY
 ===================================== */
 
 passwordLength.addEventListener("input", function () {
 
     lengthValue.textContent = this.value;
 
-});
+    lengthValue.setAttribute("aria-label", `${this.value} characters`);
 
+});
 
 /* =====================================
    8. GENERATE BUTTON EVENT

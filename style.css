@@ -702,3 +702,68 @@ body {
         transform: translateX(0);
     }
 }
+
+/* =====================================
+   STATUS NOTIFICATIONS
+===================================== */
+
+.status-message {
+    min-height: 22px;
+    margin-top: 12px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    opacity: 0;
+    transition: opacity 0.25s ease;
+}
+
+.status-message.show {
+    opacity: 1;
+}
+
+.status-message.success {
+    color: #22c55e;
+}
+
+.status-message.error {
+    color: #ef4444;
+}
+
+.status-message.info {
+    color: #60a5fa;
+}
+
+
+/* =====================================
+   ACCESSIBILITY
+===================================== */
+
+button:focus-visible,
+input:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 4px;
+}
+
+.checkbox-option input:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+
+/* =====================================
+   REDUCED MOTION SUPPORT
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
