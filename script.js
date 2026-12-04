@@ -1,0 +1,500 @@
+
+/* =====================================
+   SECUREPASS - PASSWORD GENERATOR
+===================================== */
+
+
+/* =====================================
+   1. SELECT HTML ELEMENTS
+===================================== */
+
+const passwordInput = document.getElementById("password");
+
+const passwordLength = document.getElementById("passwordLength");
+
+const lengthValue = document.getElementById("lengthValue");
+
+const uppercaseCheckbox = document.getElementById("uppercase");
+
+const lowercaseCheckbox = document.getElementById("lowercase");
+
+const numbersCheckbox = document.getElementById("numbers");
+
+const symbolsCheckbox = document.getElementById("symbols");
+
+const generateButton = document.getElementById("generatePassword");
+
+
+/* =====================================
+   2. CHARACTER SETS
+===================================== */
+
+const characterSets = {
+
+    uppercase: "ABCDEFGHIJKLMNOPQRSTUVWXYZ",
+
+    lowercase: "abcdefghijklmnopqrstuvwxyz",
+
+    numbers: "0123456789",
+
+    symbols: "!@#$%^&*()_+-=[]{}|;:,.<>?"
+
+};
+
+
+/* =====================================
+   3. SECURE RANDOM NUMBER FUNCTION
+===================================== */
+
+function secureRandomInt(max) {
+
+    if (!Number.isSafeInteger(max) || max < 1 || max > 0x100000000) {
+        throw new RangeError("Invalid random number range.");
+    }
+
+    const range = 0x100000000;
+
+    const limit = Math.floor(range / max) * max;
+
+    const randomValues = new Uint32Array(1);
+
+    let randomNumber;
+
+    do {
+
+        crypto.getRandomValues(randomValues);
+
+        randomNumber = randomValues[0];
+
+    } while (randomNumber >= limit);
+
+    return randomNumber % max;
+
+}
+
+
+/* =====================================
+   4. GET SELECTED CHARACTER OPTIONS
+===================================== */
+
+function getSelectedCharacters() {
+
+    let characterPool = "";
+
+    const selectedSets = [];
+
+    if (uppercaseCheckbox.checked) {
+
+        characterPool += characterSets.uppercase;
+
+        selectedSets.push(characterSets.uppercase);
+
+    }
+
+    if (lowercaseCheckbox.checked) {
+
+        characterPool += characterSets.lowercase;
+
+        selectedSets.push(characterSets.lowercase);
+
+    }
+
+    if (numbersCheckbox.checked) {
+
+        characterPool += characterSets.numbers;
+
+        selectedSets.push(characterSets.numbers);
+
+    }
+
+    if (symbolsCheckbox.checked) {
+
+        characterPool += characterSets.symbols;
+
+        selectedSets.push(characterSets.symbols);
+
+    }
+
+    return {
+        characterPool,
+        selectedSets
+    };
+
+}
+
+
+/* =====================================
+   5. SHUFFLE PASSWORD CHARACTERS
+===================================== */
+
+function secureShuffle(array) {
+
+    for (let i = array.length - 1; i > 0; i--) {
+
+        const j = secureRandomInt(i + 1);
+
+        [array[i], array[j]] = [array[j], array[i]];
+
+    }
+
+    return array;
+
+}
+
+
+/* =====================================
+   6. GENERATE PASSWORD
+===================================== */
+
+function generatePassword() {
+
+    const length = Number(passwordLength.value);
+
+    const {
+        characterPool,
+        selectedSets
+    } = getSelectedCharacters();
+
+
+    // Check if any character type is selected
+
+    if (selectedSets.length === 0) {
+
+        alert("Please select at least one character type.");
+
+        passwordInput.value = "";
+
+        return;
+
+    }
+
+
+    // Check valid password length
+
+    if (!Number.isInteger(length) || length < 8 || length > 64) {
+
+        alert("Password length must be between 8 and 64.");
+
+        return;
+
+    }
+
+
+    // Ensure every selected character type is represented
+
+    if (selectedSets.length > length) {
+
+        alert("Password length is too short for selected character types.");
+
+        return;
+
+    }
+
+
+    try {
+
+        const passwordCharacters = [];
+
+
+        // Add at least one character from every selected set
+
+        selectedSets.forEach(set => {
+
+            const randomIndex = secureRandomInt(set.length);
+
+            passwordCharacters.push(set[randomIndex]);
+
+        });
+
+
+        // Fill remaining password positions
+
+        while (passwordCharacters.length < length) {
+
+            const randomIndex = secureRandomInt(characterPool.length);
+
+            passwordCharacters.push(characterPool[randomIndex]);
+
+        }
+
+
+        // Securely shuffle characters
+
+        secureShuffle(passwordCharacters);
+
+
+        // Convert array into password string
+
+        const password = passwordCharacters.join("");
+
+
+        // Display generated password
+
+        passwordInput.value = password;
+
+        // Check password strength
+        checkPasswordStrength(password);
+
+        // Password reveal animation
+
+        const passwordDisplay = document.querySelector(".password-display");
+
+        passwordDisplay.classList.remove("animate-password");
+
+        // Restart animation
+        void passwordDisplay.offsetWidth;
+
+        passwordDisplay.classList.add("animate-password");
+
+
+        // Generate button animation
+
+        generateButton.classList.remove("animate-button");
+
+        void generateButton.offsetWidth;
+
+        generateButton.classList.add("animate-button");
+
+
+
+
+        // Show password immediately after generation
+        passwordInput.type = "text";
+
+        // Update eye icon
+        const toggleIcon = document.querySelector("#togglePassword i");
+
+        if (toggleIcon) {
+            toggleIcon.className = "fa-solid fa-eye-slash";
+        }
+
+        // // Reset visibility icon
+
+        // const toggleIcon = document.querySelector("#togglePassword i");
+
+        // if (toggleIcon) {
+
+        //     toggleIcon.className = "fa-solid fa-eye";
+
+        // }
+
+
+        console.log("Secure password generated successfully.");
+
+    } catch (error) {
+
+        passwordInput.value = "";
+
+        console.error("Password generation failed:", error);
+
+        alert("Unable to generate a secure password. Please try again.");
+
+    }
+
+}
+
+
+/* =====================================
+   7. PASSWORD LENGTH DISPLAY
+===================================== */
+
+passwordLength.addEventListener("input", function () {
+
+    lengthValue.textContent = this.value;
+
+});
+
+
+/* =====================================
+   8. GENERATE BUTTON EVENT
+===================================== */
+
+generateButton.addEventListener("click", generatePassword);
+
+
+
+/* =====================================
+   PASSWORD VISIBILITY TOGGLE
+===================================== */
+
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", function () {
+
+    const icon = this.querySelector("i");
+
+    if (passwordInput.type === "password") {
+
+        passwordInput.type = "text";
+
+        icon.className = "fa-solid fa-eye-slash";
+
+        this.setAttribute("aria-label", "Hide password");
+
+    } else {
+
+        passwordInput.type = "password";
+
+        icon.className = "fa-solid fa-eye";
+
+        this.setAttribute("aria-label", "Show password");
+
+    }
+
+});
+
+
+/* =====================================
+   PASSWORD STRENGTH CHECKER
+===================================== */
+
+function checkPasswordStrength(password) {
+
+    const strengthText = document.getElementById("strengthText");
+    const strengthProgress = document.getElementById("strengthProgress");
+
+    if (!password) {
+
+        strengthText.textContent = "Not generated";
+        strengthProgress.style.width = "0%";
+
+        return;
+    }
+
+    let score = 0;
+
+    // Character diversity
+    if (password.length >= 8) score++;
+    if (password.length >= 12) score++;
+    if (password.length >= 16) score++;
+
+    if (/[A-Z]/.test(password)) score++;
+    if (/[a-z]/.test(password)) score++;
+    if (/[0-9]/.test(password)) score++;
+    if (/[^A-Za-z0-9]/.test(password)) score++;
+
+    // Common password detection
+    const commonPasswords = [
+        "password",
+        "password123",
+        "12345678",
+        "qwerty123",
+        "admin123",
+        "welcome123"
+    ];
+
+    const normalizedPassword = password.toLowerCase();
+
+    const isCommon = commonPasswords.includes(normalizedPassword);
+
+    // Repeated character detection
+    const hasRepeatedCharacters = /(.)\1{3,}/.test(password);
+
+    // Sequential pattern detection
+    const hasSequentialPattern =
+        /1234|2345|3456|4567|5678|6789|abcd|bcde|cdef|qwerty/i.test(password);
+
+    // Reduce score for weaknesses
+    if (isCommon) score = 0;
+    if (hasRepeatedCharacters) score -= 2;
+    if (hasSequentialPattern) score -= 1;
+
+    score = Math.max(0, Math.min(score, 7));
+
+    // Determine strength
+    let strength;
+    let percentage;
+    let color;
+
+    if (score <= 2) {
+
+        strength = "Weak";
+        percentage = 25;
+        color = "#ef4444";
+
+    } else if (score <= 4) {
+
+        strength = "Medium";
+        percentage = 50;
+        color = "#f59e0b";
+
+    } else if (score <= 5) {
+
+        strength = "Strong";
+        percentage = 75;
+        color = "#3b82f6";
+
+    } else {
+
+        strength = "Very Strong";
+        percentage = 100;
+        color = "#22c55e";
+
+    }
+
+    // Update UI
+    strengthText.textContent = strength;
+
+    strengthText.style.color = color;
+
+    strengthProgress.style.width = percentage + "%";
+
+    strengthProgress.style.backgroundColor = color;
+
+}
+
+
+
+/* =====================================
+   COPY PASSWORD FUNCTIONALITY
+===================================== */
+
+const copyPasswordButton = document.getElementById("copyPassword");
+
+copyPasswordButton.addEventListener("click", async function () {
+
+    const password = passwordInput.value;
+
+    // Check if password exists
+    if (!password) {
+        alert("Please generate a password first!");
+        return;
+    }
+
+    try {
+
+        // Copy password to clipboard
+        await navigator.clipboard.writeText(password);
+
+        // Change copy icon
+        const icon = this.querySelector("i");
+
+        icon.className = "fa-solid fa-check";
+
+        this.title = "Password copied!";
+        this.setAttribute("aria-label", "Password copied!");
+
+        // Success animation
+        this.classList.add("copy-success");
+
+        // Reset icon after 2 seconds
+        setTimeout(() => {
+
+            icon.className = "fa-regular fa-copy";
+
+            this.title = "Copy password";
+            this.setAttribute("aria-label", "Copy password");
+
+            this.classList.remove("copy-success");
+
+        }, 2000);
+
+    } catch (error) {
+
+        console.error("Clipboard error:", error);
+
+        alert("Unable to copy password. Please check clipboard permissions.");
+
+    }
+
+});

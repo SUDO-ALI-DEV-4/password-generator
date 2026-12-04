@@ -575,3 +575,65 @@ body {
     }
 
 }
+
+/* =====================================
+   PASSWORD GENERATION ANIMATIONS
+===================================== */
+
+/* Password display animation */
+
+@keyframes passwordReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(8px);
+        filter: blur(4px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+        filter: blur(0);
+    }
+}
+
+.password-display.animate-password {
+    animation: passwordReveal 0.45s ease;
+}
+
+
+/* Generate button animation */
+
+@keyframes buttonPulse {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(0.97);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+.generate-btn.animate-button {
+    animation: buttonPulse 0.35s ease;
+}
+
+
+/* Generate icon rotation */
+
+@keyframes rotateIcon {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.generate-btn.animate-button i {
+    animation: rotateIcon 0.5s ease;
+}
